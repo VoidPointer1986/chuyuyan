@@ -3,134 +3,133 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>初语言 · 不懂英语，也能编程。</title>
-    <meta name="description" content="初语言是面向普通人的中文 AI 编程平台。用中文说出你的想法，AI 帮你写成程序。你能读懂关键代码，也能亲手修改。">
+    <title>初语言 · 中文 AI 编程平台</title>
+    <meta name="description" content="初语言是面向普通人的中文 AI 编程平台。用中文写程序，和 AI 一起开发应用与游戏。">
     <link rel="icon" type="image/svg+xml" href="banner.svg">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=2">
 </head>
-<body class="home" id="top">
+<body id="top">
     <a class="skip" href="#main">跳到正文</a>
     <header>
-        <div class="bar">
-            <a class="brand" href="index.html" aria-label="初语言首页">
-                <img src="banner.svg" width="34" height="34" alt="">初语言
-            </a>
-            <nav aria-label="主要导航">
-                <a href="index.html" aria-current="page">首页</a>
-                <a href="下载.html">下载</a>
-            </nav>
-        </div>
+        <a class="brand" href="#top" aria-label="初语言首页">初语言</a>
+        <nav aria-label="主要导航">
+            <a href="#platform">开发平台</a>
+            <a href="#examples">作品</a>
+            <a href="#download">内测说明</a>
+        </nav>
     </header>
     <main id="main">
-        <section class="hero">
-            <div class="wrap hero-layout">
-                <div class="pitch">
-                    <p class="kicker">面向普通人的中文 AI 编程平台</p>
-                    <h1>不懂英语，<wbr><span>也能编程。</span></h1>
-                    <p class="lead">用中文说出你的想法，AI 帮你写成程序。<br>你能读懂关键代码，也能亲手修改。</p>
-                    <div class="actions">
-                        <a class="primary" href="#examples">看看实际效果
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-                        </a>
-                        <a class="secondary" href="下载.html">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>
-                            下载说明
-                        </a>
-                    </div>
+        <section class="intro">
+            <h1>用中文<span>写程序</span></h1>
+            <p>和 AI 一起开发应用与游戏。</p>
+        </section>
+
+        <figure class="platform" id="platform">
+            <figcaption>
+                <div>
+                    <h2>初语言开发平台</h2>
+                    <p>编写代码、设计界面、调试程序。</p>
                 </div>
-                <figure class="product">
-                    <a class="editor-shot" href="images/editor.png" aria-label="查看初语言开发平台原图">
-                        <img src="images/editor.png" width="2268" height="1140" alt="初语言开发平台中的数据分析工作台源码" fetchpriority="high">
-                    </a>
-                    <a class="app-shot" href="images/analysis.png" aria-label="查看数据分析工作台原图">
-                        <img src="images/analysis.png" width="1442" height="956" alt="这段代码运行后显示的销售趋势、地区分布和异常值">
-                    </a>
-                    <figcaption>初语言开发平台 <span>／</span> 数据分析工作台</figcaption>
-                </figure>
-            </div>
-        </section>
+                <a class="package" role="link" aria-disabled="true">下载 Windows 版 <span aria-hidden="true">↓</span><small>暂未开放</small></a>
+            </figcaption>
+            <a href="images/editor.png?v=2" aria-label="查看初语言开发平台原图">
+                <img src="images/editor.png?v=2" width="2040" height="1080" alt="初语言开发平台中的猜数字程序，根据你猜的数和答案的大小关系给出提示" fetchpriority="high">
+            </a>
+        </figure>
 
-        <section class="chapter wrap" id="examples">
-            <p class="kicker">示例程序</p>
-            <h2>初语言能做什么？</h2>
-            <div class="gallery">
-                <figure>
-                    <a href="images/mind-map.png" aria-label="查看思维导图原图">
-                        <img src="images/mind-map.png" width="1302" height="856" loading="lazy" alt="思维导图运行截图">
-                    </a>
-                    <figcaption><strong>思维导图</strong>把学习计划整理成导图，拖动分支调整结构，折叠暂时不用的细节。</figcaption>
-                </figure>
-                <figure>
-                    <a href="images/spreadsheet.png" aria-label="查看电子表格查看器原图">
-                        <img src="images/spreadsheet.png" width="1342" height="896" loading="lazy" alt="电子表格查看器运行截图">
-                    </a>
-                    <figcaption><strong>电子表格查看器</strong>打开 Excel 工作簿，切换工作表，选中单元格查看内容和公式。</figcaption>
-                </figure>
-                <figure>
-                    <a href="images/pixel-art.png" aria-label="查看像素画工坊原图">
-                        <img src="images/pixel-art.png" width="1302" height="856" loading="lazy" alt="像素画工坊运行截图">
-                    </a>
-                    <figcaption><strong>像素画工坊</strong>在网格上画图标，实时预览效果，按比例放大后导出 PNG 图片。</figcaption>
-                </figure>
-                <figure>
-                    <a href="images/renderer.png" aria-label="查看三维渲染器原图">
-                        <img src="images/renderer.png" width="1282" height="856" loading="lazy" alt="三维渲染器运行截图">
-                    </a>
-                    <figcaption><strong>三维渲染器</strong>用 CPU 绘制旋转的三维模型，切换线框和贴图，观察模型的结构。</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section class="flight" id="game">
-            <div class="wrap game-layout">
-                <div class="game-story">
-                    <p class="kicker">网页游戏</p>
-                    <h2>几何战机</h2>
-                    <p>这款用初语言编写的纵版射击游戏，既能在 Windows 上运行，也能直接在浏览器里玩。</p>
-                    <p>驾驶战机躲开弹幕，击落敌机，拾取道具升级武器。</p>
-                    <a class="primary" href="https://134.175.92.147/chuyuyan/game/index.html">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
-                        在线试玩
-                    </a>
+        <section class="works" id="examples">
+            <h2>作品</h2>
+            <figure class="piece">
+                <figcaption>
+                    <h3>思维导图</h3>
+                    <p>拖动分支，调整学习计划。</p>
+                </figcaption>
+                <a href="images/mind-map.png" aria-label="查看思维导图原图">
+                    <img src="images/mind-map.png" width="1302" height="856" loading="lazy" alt="思维导图运行截图">
+                </a>
+            </figure>
+            <figure class="piece">
+                <figcaption>
+                    <h3>电子表格查看器</h3>
+                    <p>查看 Excel 数据和公式。</p>
+                </figcaption>
+                <a href="images/spreadsheet.png" aria-label="查看电子表格查看器原图">
+                    <img src="images/spreadsheet.png" width="1342" height="896" loading="lazy" alt="电子表格查看器运行截图">
+                </a>
+            </figure>
+            <figure class="piece">
+                <figcaption>
+                    <h3>像素画工坊</h3>
+                    <p>逐格画图，导出 PNG 图标。</p>
+                </figcaption>
+                <a href="images/pixel-art.png" aria-label="查看像素画工坊原图">
+                    <img src="images/pixel-art.png" width="1302" height="856" loading="lazy" alt="像素画工坊运行截图">
+                </a>
+            </figure>
+            <figure class="piece">
+                <figcaption>
+                    <h3>三维渲染器</h3>
+                    <p>旋转模型，切换线框与贴图。</p>
+                </figcaption>
+                <a href="images/renderer.png" aria-label="查看三维渲染器原图">
+                    <img src="images/renderer.png" width="1282" height="856" loading="lazy" alt="三维渲染器运行截图">
+                </a>
+            </figure>
+            <figure class="piece">
+                <figcaption>
+                    <h3>数据分析工作台</h3>
+                    <p>看销售趋势，找出异常值。</p>
+                </figcaption>
+                <a href="images/analysis.png" aria-label="查看数据分析工作台原图">
+                    <img src="images/analysis.png" width="1442" height="956" loading="lazy" alt="数据分析工作台运行截图">
+                </a>
+            </figure>
+            <figure class="piece game" id="game">
+                <figcaption>
+                    <h3>几何战机</h3>
+                    <p>能在浏览器里玩的射击游戏。</p>
+                    <a class="play" href="https://134.175.92.147/chuyuyan/game/index.html">在线试玩</a>
                     <small>需要支持 WebGPU 的浏览器</small>
-                </div>
-                <a class="game-screen" href="https://134.175.92.147/chuyuyan/game/index.html" aria-label="在线试玩几何战机">
+                </figcaption>
+                <a href="https://134.175.92.147/chuyuyan/game/index.html" aria-label="在线试玩几何战机">
                     <img src="images/flight.png" width="480" height="800" loading="lazy" alt="几何战机第一关的战斗画面">
                 </a>
-            </div>
+            </figure>
         </section>
 
-        <section class="chapter wrap control">
-            <p class="kicker">和 AI 一起开发</p>
-            <h2>AI 改了哪里，你能看清楚</h2>
-            <p>遇到不熟悉的代码，可以请初语言编码大师解释，也可以让它帮你修改。打开「查看变更」，就能逐行对照修改前后的代码。</p>
-            <p>想弄清程序是怎么运行的，可以设置断点，让程序停在某一行，逐步执行，观察变量的值怎么变化。需要撤回修改时，可以回到之前的恢复点。</p>
-        </section>
-
-        <section class="proof">
-            <div class="wrap proof-layout">
+        <section class="beta" id="download">
+            <h2>内测说明</h2>
+            <p>Windows 64 位预览版 0.14 正在内测。</p>
+            <p>初语言和开发平台免费，官方 AI 服务按用量收费。</p>
+            <a class="package" role="link" aria-disabled="true">下载 Windows 版 <span aria-hidden="true">↓</span><small>暂未开放</small></a>
+            <div class="information">
+                <h3>系统要求</h3>
                 <div>
-                    <p class="kicker">从实用工具到编译器</p>
-                    <h2>初语言也能编译自己</h2>
-                    <p>初语言的界面编辑器和实时交互引擎，都用初语言编写。我们还用它写了一套编译器，把中文源码翻译成虚拟机能执行的字节码。</p>
-                    <p>在一次自举验证中，这套编译器编译了自己的全部 <strong>92 个源文件</strong>。用新生成的编译器再编译一遍，前后两次生成的程序库逐字节一致。</p>
+                    <h4>初语言编码大师</h4>
+                    <ul>
+                        <li><strong>系统</strong> 64 位 Windows 10 或更高版本。</li>
+                        <li><strong>显卡</strong> 支持 Direct3D 11（功能级别 11_0）的集成显卡或独立显卡。暂不支持软件显卡。</li>
+                    </ul>
+                    <h4>运行初语言作品的 Android 设备</h4>
+                    <ul>
+                        <li><strong>系统</strong> Android 7.0（API 24）或更高版本。</li>
+                        <li><strong>普通应用和二维游戏</strong> 需要支持 OpenGL ES 3.0。</li>
+                        <li><strong>三维工程</strong> 还需要支持 Vulkan 1.1。</li>
+                    </ul>
                 </div>
-                <div class="close">
-                    <h2>做一款自己的软件</h2>
-                    <p>初语言和开发平台免费使用，官方 AI 服务按用量收费。</p>
-                    <a class="primary" href="下载.html">下载与系统要求
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-                    </a>
+            </div>
+            <div class="information">
+                <h3>开发工具</h3>
+                <div>
+                    <p><strong>初语言开发平台</strong>提供代码编辑、界面设计和断点调试功能。</p>
+                    <p><strong>初语言编码大师</strong>可以解释和修改代码。你可以逐行对照修改前后的代码，也可以回到之前的恢复点。</p>
                 </div>
             </div>
         </section>
-
     </main>
     <footer>
-        <div class="bar">
-            <span>初语言</span>
-            <a href="#top">返回顶部 ↑</a>
-        </div>
+        <a class="brand" href="#top">初语言</a>
+        <a class="back" href="#top" aria-label="返回顶部">↑</a>
     </footer>
 </body>
 </html>
