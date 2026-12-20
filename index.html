@@ -3,131 +3,133 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>初语言 · 用中文，写程序。</title>
-    <meta name="description" content="初语言是一门中文编程语言。动手改几个字，看看第一段程序怎样输出问候、判断奇偶、循环求和。">
-    <meta name="theme-color" content="#fbf7ee">
+    <title>初语言 · 不懂英语，也能编程。</title>
+    <meta name="description" content="初语言是面向普通人的中文 AI 编程平台。用中文说出你的想法，AI 帮你写成程序。你能读懂关键代码，也能亲手修改。">
     <link rel="icon" type="image/svg+xml" href="banner.svg">
-    <link rel="preload" as="font" type="font/ttf" crossorigin href="chuyu-serif.ttf">
-    <link rel="preload" as="image" href="mountain.webp">
     <link rel="stylesheet" href="index.css">
-    <script defer src="examples.js"></script>
 </head>
-<body id="home">
-    <a class="skip" href="#play">跳到代码示例</a>
+<body class="home" id="top">
+    <a class="skip" href="#main">跳到正文</a>
     <header>
-        <div class="wrap bar">
-            <a class="brand" href="#home" aria-label="初语言首页">
-                <img src="banner.svg" width="38" height="38" alt="">初语言
+        <div class="bar">
+            <a class="brand" href="index.html" aria-label="初语言首页">
+                <img src="banner.svg" width="34" height="34" alt="">初语言
             </a>
-            <nav id="navigation" aria-label="主要导航">
-                <a href="#play">代码示例</a>
-                <a href="#about">语言特点</a>
-                <a href="#requirements">运行环境</a>
+            <nav aria-label="主要导航">
+                <a href="index.html" aria-current="page">首页</a>
+                <a href="下载.html">下载</a>
             </nav>
-            <a class="status-link" href="#start"><span class="dot"></span>内测说明</a>
-            <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h20M2 16h20"/></svg>
-            </button>
         </div>
     </header>
-    <main>
-        <section class="hero" aria-labelledby="headline">
-            <img class="landscape" src="mountain.webp" width="1838" height="856" fetchpriority="high" alt="青绿山水间，小熊猫坐在松树下用电脑写程序">
-            <div class="wrap">
+    <main id="main">
+        <section class="hero">
+            <div class="wrap hero-layout">
                 <div class="pitch">
-                    <h1 id="headline">用中文，<br>写程序<span>。</span></h1>
-                    <p>初语言是一门中文编程语言。<br>从一句「你好世界」开始，写出自己的应用。</p>
+                    <p class="kicker">面向普通人的中文 AI 编程平台</p>
+                    <h1>不懂英语，<wbr><span>也能编程。</span></h1>
+                    <p class="lead">用中文说出你的想法，AI 帮你写成程序。<br>你能读懂关键代码，也能亲手修改。</p>
                     <div class="actions">
-                        <a href="#play" class="primary">试写第一行
-                            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+                        <a class="primary" href="#examples">看看实际效果
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
                         </a>
-                        <a href="#about" class="textlink">认识初语言
-                            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14m-6-6 6 6 6-6"/></svg>
+                        <a class="secondary" href="下载.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>
+                            下载说明
                         </a>
                     </div>
                 </div>
+                <figure class="product">
+                    <a class="editor-shot" href="images/xdevelop.png" aria-label="查看初语言开发平台原图">
+                        <img src="images/xdevelop.png" width="2268" height="1140" alt="初语言开发平台中的数据分析工作台源码" fetchpriority="high">
+                    </a>
+                    <a class="app-shot" href="images/analysis.png" aria-label="查看数据分析工作台原图">
+                        <img src="images/analysis.png" width="1442" height="956" alt="这段代码运行后显示的销售趋势、地区分布和异常值">
+                    </a>
+                    <figcaption>初语言开发平台 <span>／</span> 数据分析工作台</figcaption>
+                </figure>
             </div>
         </section>
-        <section class="wrap playground" id="play" aria-labelledby="try-title">
-            <div class="instructions">
-                <div class="kicker">代码示例</div>
-                <h2 id="try-title">试着改一行</h2>
-                <div class="choices" role="group" aria-label="选择代码示例">
-                    <button type="button" aria-pressed="true">问候</button>
-                    <button type="button" aria-pressed="false">判断</button>
-                    <button type="button" aria-pressed="false">循环</button>
-                </div>
-                <p id="hint">改一改问候语，看看命令窗口会显示什么。</p>
-                <form id="controls">
-                    <label for="value" id="prompt">问候语</label>
-                    <div class="field">
-                        <input type="text" id="value" value="你好世界" maxlength="24" autocomplete="off" required>
-                        <button type="submit"><svg width="13" height="15" viewBox="0 0 13 15" fill="currentColor"><path d="M2 1l10 6.5L2 14z"/></svg>运行示例</button>
-                    </div>
-                </form>
-                <noscript>启用 JavaScript 后即可切换示例、修改内容。</noscript>
-            </div>
-            <div class="editor">
-                <div class="filebar">
-                    <span class="filename"><span aria-hidden="true">&lt;/&gt;</span><span id="filename">你好世界.程序</span></span>
-                    <button type="button" id="copy">
-                        <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></svg>
-                        <span id="copy-label" aria-live="polite">复制代码</span>
-                    </button>
-                </div>
-                <pre id="source"><code>命令窗口.输出一行(<b>"你好世界"</b>)</code></pre>
-                <div class="result">
-                    <div>运行结果</div>
-                    <samp id="output" aria-live="polite">你好世界</samp>
-                </div>
+
+        <section class="chapter wrap" id="examples">
+            <p class="kicker">示例程序</p>
+            <h2>初语言能做什么？</h2>
+            <div class="gallery">
+                <figure>
+                    <a href="images/mind-map.png" aria-label="查看思维导图原图">
+                        <img src="images/mind-map.png" width="1302" height="856" loading="lazy" alt="思维导图运行截图">
+                    </a>
+                    <figcaption><strong>思维导图</strong>把学习计划整理成导图，拖动分支调整结构，折叠暂时不用的细节。</figcaption>
+                </figure>
+                <figure>
+                    <a href="images/spreadsheet.png" aria-label="查看电子表格查看器原图">
+                        <img src="images/spreadsheet.png" width="1342" height="896" loading="lazy" alt="电子表格查看器运行截图">
+                    </a>
+                    <figcaption><strong>电子表格查看器</strong>打开 Excel 工作簿，切换工作表，选中单元格查看内容和公式。</figcaption>
+                </figure>
+                <figure>
+                    <a href="images/pixel-art.png" aria-label="查看像素画工坊原图">
+                        <img src="images/pixel-art.png" width="1302" height="856" loading="lazy" alt="像素画工坊运行截图">
+                    </a>
+                    <figcaption><strong>像素画工坊</strong>在网格上画图标，实时预览效果，按比例放大后导出 PNG 图片。</figcaption>
+                </figure>
+                <figure>
+                    <a href="images/renderer.png" aria-label="查看三维渲染器原图">
+                        <img src="images/renderer.png" width="1282" height="856" loading="lazy" alt="三维渲染器运行截图">
+                    </a>
+                    <figcaption><strong>三维渲染器</strong>用 CPU 绘制旋转的三维模型，切换线框和贴图，观察模型的结构。</figcaption>
+                </figure>
             </div>
         </section>
-        <section id="about" class="about" aria-labelledby="about-title">
-            <div class="wrap split">
-                <img loading="lazy" width="1448" height="1086" src="reading.webp" alt="溪边，枫叶从小熊猫翻开的书上飘过">
+
+        <section class="flight" id="game">
+            <div class="wrap game-layout">
+                <div class="game-story">
+                    <p class="kicker">网页游戏</p>
+                    <h2>几何战机</h2>
+                    <p>这款用初语言编写的纵版射击游戏，既能在 Windows 上运行，也能直接在浏览器里玩。</p>
+                    <p>驾驶战机躲开弹幕，击落敌机，拾取道具升级武器。</p>
+                    <a class="primary" href="https://134.175.92.147/chuyuyan/game/index.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+                        在线试玩
+                    </a>
+                    <small>需要支持 WebGPU 的浏览器</small>
+                </div>
+                <a class="game-screen" href="https://134.175.92.147/chuyuyan/game/index.html" aria-label="在线试玩几何战机">
+                    <img src="images/flight.png" width="480" height="800" loading="lazy" alt="几何战机第一关的战斗画面">
+                </a>
+            </div>
+        </section>
+
+        <section class="chapter wrap control">
+            <p class="kicker">和 AI 一起开发</p>
+            <h2>AI 改了哪里，你能看清楚</h2>
+            <p>遇到不熟悉的代码，可以请初语言编码大师（XAgent）解释，也可以让它帮你修改。打开「查看变更」，就能逐行对照修改前后的代码。</p>
+            <p>想弄清程序是怎么运行的，可以设置断点，让程序停在某一行，逐步执行，观察变量的值怎么变化。需要撤回修改时，可以回到之前的恢复点。</p>
+        </section>
+
+        <section class="proof">
+            <div class="wrap proof-layout">
                 <div>
-                    <div class="kicker">语言特点</div>
-                    <h2 id="about-title">读得懂的代码</h2>
-                    <dl>
-                        <dt>把想法写成中文</dt>
-                        <dd>用「如果」和「否则」表达判断，用「循环」重复一件事。给变量起个直观的中文名字，过段时间也能读懂。</dd>
-                        <dt>从一行写到一个应用</dt>
-                        <dd>第一行代码就可以直接执行。程序越来越长时，再用类型和模块把相关的代码放在一起。</dd>
-                        <dt>用熟悉的词做更多事</dt>
-                        <dd>用中文类库读写文件、绘制图形、创建窗口，也可以发送网络请求、连接数据库。</dd>
-                    </dl>
+                    <p class="kicker">从实用工具到编译器</p>
+                    <h2>初语言也能编译自己</h2>
+                    <p>初语言的界面编辑器和实时交互引擎，都用初语言编写。我们还用它写了一套编译器，把中文源码翻译成虚拟机能执行的字节码。</p>
+                    <p>在一次自举验证中，这套编译器编译了自己的全部 <strong>92 个源文件</strong>。用新生成的编译器再编译一遍，前后两次生成的程序库逐字节一致。</p>
+                </div>
+                <div class="close">
+                    <h2>做一款自己的软件</h2>
+                    <p>初语言和开发平台免费使用，官方 AI 服务按用量收费。</p>
+                    <a class="primary" href="下载.html">下载与系统要求
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
-        <section class="wrap setup" id="start" aria-labelledby="start-title">
-            <div>
-                <div class="kicker">内测说明</div>
-                <h2 id="start-title">开发环境与下载</h2>
-                <p>初语言正在内测，暂未开放安装包下载。<br>你可以先在本页<a href="#play">体验三个示例</a>。</p>
-            </div>
-            <div class="questions" id="requirements">
-                <details open>
-                    <summary>Windows 电脑需要什么配置？</summary>
-                    <div class="answer">
-                <p>使用 XAgent 需要 64 位 Windows 10 或更高版本，以及支持 Direct3D 11（Feature Level 11_0）的集成显卡或独立显卡。软件显卡不受支持。</p>
-                    </div>
-                </details>
-                <details>
-                    <summary>Android 设备能运行程序吗？</summary>
-                    <p>可以运行用初语言开发的 Android 程序。需要 Android 7.0（API 24）或更高版本，普通应用和二维游戏需要 OpenGL ES 3.0，三维工程还需要 Vulkan 1.1。</p>
-                </details>
-                <details>
-                    <summary>网页示例能运行自己的程序吗？</summary>
-                    <p>本页根据你填写的内容，在浏览器里演示三段固定代码的结果。编写和运行完整工程需要使用初语言开发环境 XDevelop。</p>
-                </details>
-            </div>
-        </section>
+
     </main>
     <footer>
-        <div class="wrap">
-            <span class="brand"><img src="banner.svg" width="30" height="30" alt="">初语言</span>
-            <span class="footnote">中文编程语言</span>
-            <a href="#home">返回顶部 ↑</a>
+        <div class="bar">
+            <span>初语言</span>
+            <a href="#top">返回顶部 ↑</a>
         </div>
     </footer>
 </body>
