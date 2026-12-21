@@ -42,6 +42,7 @@ header {
 }
 .brand { font: 810 24px/1 var(--serif); letter-spacing: .01em; }
 nav { gap: clamp(22px, 3vw, 44px); font-size: 15px; color: #363639; font-weight: 410; }
+nav [aria-current="page"] { color: var(--accent); text-decoration: underline; }
 header a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .platform, .works, .beta, footer { width: var(--content-width); margin-inline: auto; }
 footer {
@@ -155,6 +156,7 @@ main h2 {
 .package-links small { font-size: 14px; }
 .mirror { font-size: 14px; color: var(--gray); text-decoration: underline; padding-block: 10px; }
 .beta > p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.85; color: #4c4c50; text-wrap: pretty; }
+.license-link { display: inline-block; color: var(--accent); text-decoration: underline; font-size: .9em; }
 .information {
     display: grid;
     grid-template-columns: 32fr 68fr;
@@ -171,6 +173,46 @@ main h2 {
 .information strong { color: var(--ink); font-weight: 540; }
 .information a { color: var(--accent); text-decoration: underline; }
 
+/* 软件分发与商业授权 */
+.license {
+    width: var(--content-width);
+    max-width: 1000px;
+    margin: clamp(48px, 6vw, 92px) auto clamp(64px, 8vw, 120px);
+}
+.license h1 { width: fit-content; font-size: clamp(28px, 6vw, 64px); }
+.license > p {
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.85;
+    max-width: 39em;
+    margin: 24px 0 clamp(40px, 5vw, 76px);
+    color: #4c4c50;
+    text-wrap: pretty;
+}
+.license .information {
+    grid-template-columns: 28fr 72fr;
+    gap: 5%;
+    border-top: 1px solid #d5d5d8;
+    padding-top: clamp(24px, 3vw, 40px);
+    margin-top: clamp(32px, 3.8vw, 56px);
+}
+.license h2 { font: 580 clamp(22px, 2.25vw, 30px)/1.45 var(--sans); }
+.license .information > div { min-width: 0; overflow-wrap: anywhere; }
+.license .information li + li, .license .information p + ul { margin-top: 18px; }
+.license strong { font-weight: 600; }
+.license dl { margin: 22px 0 0; }
+.license dt { font-weight: 600; }
+.license dt span { display: inline-block; color: var(--gray); font-size: 14px; font-weight: 400; }
+.license dd { margin: 5px 0 0; }
+.license dd + dt { margin-top: 22px; }
+.license code {
+    display: block;
+    padding: 10px 14px;
+    background: #f6f6f5;
+    font: 14px/1.65 Consolas, monospace;
+    word-break: break-all;
+    user-select: all;
+}
+
 @media (max-width: 1000px) {
     :root { --content-width: 86%; }
     header { padding-inline: 7%; }
@@ -182,7 +224,7 @@ main h2 {
     :root { --content-width: 87%; --header-height: 78px; }
     header { padding-inline: 6.5%; }
     .brand { font-size: 21px; }
-    nav { gap: 5vw; font-size: 13px; }
+    nav { gap: 4vw; font-size: 13px; }
     .intro { min-height: clamp(380px, 116vw, 580px); padding-bottom: 2vw; }
     h1 { font-size: clamp(63px, 19vw, 106px); line-height: 1.3; margin-right: .085em; }
     h1 span { display: block; margin: 0; }
@@ -216,5 +258,9 @@ main h2 {
     .information h3 { font-size: 21px; margin-bottom: 20px; }
     .information h4 { font-size: 17px; margin-bottom: 8px; }
     .information ul + h4 { margin-top: 24px; }
+    .license h1 { font-size: min(9.1vw, 44px); }
+    .license > p { font-size: 16px; margin-top: 18px; }
+    .license h2 { margin-bottom: 16px; }
+    .license dt span { display: block; }
     footer { padding: 23px 0 38px; }
 }
