@@ -143,10 +143,17 @@ main h2 {
 .play:hover { color: #84270e; }
 .game small { display: block; font-size: 13px; color: var(--gray); }
 
-/* 内测说明 */
+/* 下载安装 */
 .beta { padding-bottom: clamp(86px, 9vw, 140px); }
 .beta h2 { margin-bottom: clamp(22px, 2.4vw, 36px); }
-.beta .package { margin-top: 18px; }
+.installers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6%; margin-top: 38px; }
+.installers section { display: flex; flex-direction: column; border-top: 1px solid #d5d5d8; padding-top: 24px; }
+.installers h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 560; }
+.installers p { flex: 1; margin: 9px 0 15px; line-height: 1.85; color: #4c4c50; }
+.package-links { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; }
+.package-links .package { font-size: 17px; }
+.package-links small { font-size: 14px; }
+.mirror { font-size: 14px; color: var(--gray); text-decoration: underline; padding-block: 10px; }
 .beta > p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.85; color: #4c4c50; text-wrap: pretty; }
 .information {
     display: grid;
@@ -198,6 +205,11 @@ main h2 {
     .play { margin: 4px 14px 0 0; }
     .game small { display: inline; }
     .beta h2 { margin-bottom: 24px; }
+    .installers { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+    .installers section { padding-top: 18px; }
+    .installers p { font-size: 15px; margin-bottom: 6px; }
+    .package-links { column-gap: 16px; }
+    .package-links .package { font-size: 16px; }
     .beta > p { font-size: 16px; word-break: keep-all; }
     .beta > p + p { margin-top: 8px; }
     .information { display: block; font-size: 15px; margin-top: 46px; }

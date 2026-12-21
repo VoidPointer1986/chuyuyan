@@ -6,7 +6,7 @@
     <title>初语言 · 中文 AI 编程平台</title>
     <meta name="description" content="初语言是面向普通人的中文 AI 编程平台。用中文写程序，和 AI 一起开发应用与游戏。">
     <link rel="icon" type="image/svg+xml" href="banner.svg">
-    <link rel="stylesheet" href="index.css?v=3">
+    <link rel="stylesheet" href="index.css?v=4">
 </head>
 <body id="top">
     <a class="skip" href="#main">跳到正文</a>
@@ -15,7 +15,7 @@
         <nav aria-label="主要导航">
             <a href="#platform">开发平台</a>
             <a href="#examples">作品</a>
-            <a href="#download">内测说明</a>
+            <a href="#download">下载</a>
         </nav>
     </header>
     <main id="main">
@@ -30,7 +30,7 @@
                     <h2>初语言开发平台</h2>
                     <p>编写代码、设计界面、调试程序。</p>
                 </div>
-                <a class="package" href="https://github.com/VoidPointer1986/chuyuyan/releases/download/v0.15/chuyuyan-0.15-win-x64.exe" download>下载 Windows 版 <span aria-hidden="true">↓</span></a>
+                <a class="package" href="#download">下载 Windows 版 <span aria-hidden="true">↓</span></a>
             </figcaption>
             <a href="images/editor.png?v=2" aria-label="查看初语言开发平台原图">
                 <img src="images/editor.png?v=2" width="2040" height="1080" alt="初语言开发平台中的猜数字程序，根据你猜的数和答案的大小关系给出提示" fetchpriority="high">
@@ -98,17 +98,30 @@
         </section>
 
         <section class="beta" id="download">
-            <h2>内测说明</h2>
-            <p>Windows 64 位预览版 0.15，安装包约 75 MiB（79 MB）。</p>
+            <h2>下载安装</h2>
+            <p>Windows 64 位预览版 0.16。两种安装包使用同一版本，功能相同。</p>
             <p>初语言和开发平台免费，官方 AI 服务按用量收费。</p>
-            <a class="package" href="https://github.com/VoidPointer1986/chuyuyan/releases/download/v0.15/chuyuyan-0.15-win-x64.exe" download>下载 Windows 版 <span aria-hidden="true">↓</span></a>
+            <div class="installers">
+                <section>
+                    <h3>标准安装包</h3>
+                    <p>适合能联网的电脑。发布作品时按需下载组件，类库文档可在线查阅或单独下载。</p>
+                    <div class="package-links"><a class="package" href="https://github.com/VoidPointer1986/chuyuyan/releases/download/v0.16/chuyuyan-0.16-win-x64.exe" download>下载标准安装包<span aria-hidden="true">↓</span><small>约 46.0 MiB</small></a><a class="mirror" href="https://134.175.92.147/chuyuyan/downloads/chuyuyan-0.16-win-x64.exe" aria-label="标准安装包备用下载">备用下载</a></div>
+                </section>
+                <section>
+                    <h3>离线安装包</h3>
+                    <p>适合企业内网和机房。随包提供类库文档及 Windows、Android 和 Web 发布组件。</p>
+                    <div class="package-links"><a class="package" href="https://github.com/VoidPointer1986/chuyuyan/releases/download/v0.16/chuyuyan-0.16-win-x64-offline.exe" download>下载离线安装包<span aria-hidden="true">↓</span><small>约 173.0 MiB</small></a><a class="mirror" href="https://134.175.92.147/chuyuyan/downloads/chuyuyan-0.16-win-x64-offline.exe" aria-label="离线安装包备用下载">备用下载</a></div>
+                </section>
+            </div>
             <div class="information">
                 <h3>安装与更新</h3>
                 <div>
-                    <p>安装包包含初语言开发平台和初语言编码大师。若无法从 GitHub 下载，可用<a href="https://134.175.92.147/chuyuyan/downloads/chuyuyan-0.15-win-x64.exe">备用下载地址</a>。</p>
-                    <p>当前预览版尚未签名，Windows 可能提示发布者未知。你可以核对<a href="https://github.com/VoidPointer1986/chuyuyan/releases/tag/v0.15">安装包的 SHA-256 校验值</a>。</p>
-                    <p>0.14 默认在启动时检查更新。使用 0.13 的用户请先保存工程并退出程序，再安装到原目录。</p>
-                    <p>安装包已精简。帮助菜单优先打开本地文档，未找到时会打开官网 PDF。如需离线阅读，请将下方的 PDF 保留原文件名，放入安装目录下的“文档”文件夹。</p>
+                    <p>两个安装包都包含初语言开发平台、初语言编码大师、示例、入门教程和语言参考手册。安装后即可在本机编写、调试和运行程序。</p>
+                    <p>标准安装包解压安装后的文件约占 130 MiB，离线安装包约占 780 MiB。请为工程、组件和更新预留额外空间。</p>
+                    <p>启用自动更新后，两种安装方式都在启动时检查更新。离线安装的电脑会复用已有组件，只下载有变化、缺失或损坏的组件。下载或校验失败时，仍可使用当前版本。</p>
+                    <p>无法联网时，请保存工程、退出程序，再用新版离线安装包覆盖安装到原目录。已有设置会保留。</p>
+                    <p>发布作品时，部分目标仍需另行准备开发环境，例如 Windows 原生发布所需的 C++ 工具链、Android SDK 或 Web 原生发布所需的 Emscripten。使用在线 AI 服务需要联网。</p>
+                    <p>当前预览版尚未签名，Windows 可能提示发布者未知。下载后可核对<a href="https://github.com/VoidPointer1986/chuyuyan/releases/tag/v0.16">安装包的 SHA-256 校验值</a>。</p>
                 </div>
             </div>
             <div class="information">
