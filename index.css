@@ -151,10 +151,25 @@ main h2 {
 .installers section { display: flex; flex-direction: column; border-top: 1px solid #d5d5d8; padding-top: 24px; }
 .installers h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 560; }
 .installers p { flex: 1; margin: 9px 0 15px; line-height: 1.85; color: #4c4c50; }
-.package-links { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; }
-.package-links .package { font-size: 17px; }
-.package-links small { font-size: 14px; }
-.mirror { font-size: 14px; color: var(--gray); text-decoration: underline; padding-block: 10px; }
+.package-links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.package-links .package {
+    gap: 9px;
+    min-height: 50px;
+    padding: 10px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 600;
+}
+.package-links .package:hover { text-decoration: none; background: #fff5f1; }
+.standard .package { background: var(--accent); color: white; }
+.standard .package:hover { background: #963217; border-color: #963217; }
+.package-links small, .package-links details { font-size: 14px; color: var(--gray); }
+.package-links details { flex-basis: 100%; line-height: 44px; }
+.package-links summary { float: left; margin-right: 12px; cursor: pointer; }
+.package-links summary::marker { font-size: .8em; }
+.package-links summary:hover { color: var(--ink); }
+.mirror { display: inline-block; color: var(--accent); text-decoration: underline; }
 .beta > p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.85; color: #4c4c50; text-wrap: pretty; }
 .license-link { display: inline-block; color: var(--accent); text-decoration: underline; font-size: .9em; }
 .information {
@@ -220,6 +235,11 @@ main h2 {
     .piece, .information { grid-template-columns: 36fr 64fr; gap: 5%; }
 }
 
+@media (max-width: 820px) {
+    .package-links { column-gap: 12px; }
+    .package-links .package { font-size: 16px; padding-inline: 15px; }
+}
+
 @media (max-width: 700px) {
     :root { --content-width: 87%; --header-height: 78px; }
     header { padding-inline: 6.5%; }
@@ -249,9 +269,7 @@ main h2 {
     .beta h2 { margin-bottom: 24px; }
     .installers { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
     .installers section { padding-top: 18px; }
-    .installers p { font-size: 15px; margin-bottom: 6px; }
-    .package-links { column-gap: 16px; }
-    .package-links .package { font-size: 16px; }
+    .installers p { font-size: 15px; margin-bottom: 14px; }
     .beta > p { font-size: 16px; word-break: keep-all; }
     .beta > p + p { margin-top: 8px; }
     .information { display: block; font-size: 15px; margin-top: 46px; }
