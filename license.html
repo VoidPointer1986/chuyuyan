@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
@@ -58,10 +58,10 @@
                 <div>
                     <p>从<a href="index.html#download">官网下载区</a>获取安装包后，按文件名核对 SHA-256。校验值不一致时，请勿安装或分发。</p>
                     <dl>
-                        <dt>标准安装包 <span>chuyuyan-0.16-win-x64.exe</span></dt>
-                        <dd><code>65655e56069b84f921b9f3ba9b7342020554a7637dff1a73f2f7e490d820a904</code></dd>
-                        <dt>离线安装包 <span>chuyuyan-0.16-win-x64-offline.exe</span></dt>
-                        <dd><code>537ff2440808cf39c98b578e85361c64608ab37e20ddbc34e73869d838db1b9e</code></dd>
+                        <dt>标准安装包 <span>chuyuyan-0.16.1-win-x64.exe</span></dt>
+                        <dd><code>dc9184b8d92d25f48161aa39b92c716face2a7877550701b587c086b0c8b77ae</code></dd>
+                        <dt>离线安装包 <span>chuyuyan-0.16.1-win-x64-offline.exe</span></dt>
+                        <dd><code>5d9af59a05908ebd42250f2f1aa13b505e601b257a59c57e7c84708430f3274f</code></dd>
                     </dl>
                 </div>
             </section>
@@ -72,5 +72,58 @@
         <a href="license.html">软件分发与商业授权</a>
         <a class="back" href="#top" aria-label="返回顶部">↑</a>
     </footer>
+    <script>
+;(() => {
+    // 本机预览不连接统计服务。访客号仅限官网，不与安装号互通。
+    if (!['xn--7br757kihb.com', 'www.xn--7br757kihb.com'].includes(location.hostname)) return
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl || !crypto.randomUUID) return
+    try {
+        const source = new URLSearchParams(location.search).get('utm_source')
+        const channels = ['zhihu', 'bilibili', 'wechat', 'github']
+        if (source) sessionStorage.setItem('source', channels.includes(source) ? source : 'other')
+        const channel = sessionStorage.getItem('source') || 'direct'
+        const key = 'chuyu-visitor'
+        let visitor = JSON.parse(localStorage.getItem(key) || 'null')
+        if (!visitor || visitor.until < Date.now()) {
+            visitor = { id: crypto.randomUUID(), until: Date.now() + 30 * 86400000 }
+            localStorage.setItem(key, JSON.stringify(visitor))
+        }
+        function send(kind, details = {}) {
+            const body = JSON.stringify({
+                Id: crypto.randomUUID(),
+                Instance: visitor.id,
+                Kind: kind,
+                Channel: channel,
+                ...details,
+            })
+            fetch('https://134.175.92.147/api/statistics/web', {
+                method: 'POST',
+                mode: 'no-cors',
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer',
+                keepalive: true,
+                body,
+            }).catch(() => {})
+        }
+        send('View')
+        function click(event) {
+            if (event.button > 1) return
+            const link = event.target.closest('.package-links a')
+            if (!link) return
+            const match = link.pathname.match(/\/chuyuyan-([0-9.]+)-win-x64(-offline)?\.exe$/i)
+            if (match)
+                send('Click', {
+                    Version: match[1],
+                    Package: match[2] ? 'offline' : 'standard',
+                    Reason: link.classList.contains('mirror') ? 'mirror' : 'github',
+                })
+        }
+        document.addEventListener('click', click)
+        document.addEventListener('auxclick', click)
+    } catch {
+        /* 浏览器禁用存储时保留原下载链接。 */
+    }
+})()
+    </script>
 </body>
 </html>
